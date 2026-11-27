@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VISUAL-BASED LEARNING HUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f1f5f9;
+}
+
+header{
+background:#020617;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:.3s;
+}
+
+.card:hover{
+background:#e0f2fe;
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+button{
+background:#020617;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+margin:10px 0;
+}
+
+.summary{
+background:white;
+padding:20px;
+border-radius:10px;
+line-height:1.6;
+}
+
+.videoLink{
+margin-top:15px;
+background:white;
+padding:15px;
+border-radius:10px;
+}
+
+.videoLink a{
+color:#2563eb;
+text-decoration:none;
+}
+
+.videoLink a:hover{
+text-decoration:underline;
+}
+
+/* Heading for selected level */
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#020617;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>VISUAL-BASED LEARNING HUB</h1>
+</header>
+
+<div class="container">
+
+<!-- LEVEL PAGE -->
+<div id="level" class="grid"></div>
+
+<!-- CLASS PAGE -->
+<div id="class" class="hidden">
+
+<button onclick="back('level','class')">⬅ Back</button>
+
+<h2 id="selectedLevel"></h2>
+
+<div id="classGrid" class="grid"></div>
+
+</div>
+
+<!-- SUBJECT PAGE -->
+<div id="subject" class="hidden">
+
+<button onclick="back('class','subject')">⬅ Back</button>
+
+<div id="subjectGrid" class="grid"></div>
+
+</div>
+
+<!-- TOPIC PAGE -->
+<div id="topic" class="hidden">
+
+<button onclick="back('subject','topic')">⬅ Back</button>
+
+<div id="topicGrid" class="grid"></div>
+
+</div>
+
+<!-- CONTENT PAGE -->
+<div id="content" class="hidden">
+
+<button onclick="back('topic','content')">⬅ Back</button>
+
+<div id="summary" class="summary"></div>
+
+<div class="videoLink">
+<strong>Video Link:</strong><br>
+<a id="videoLink" href="" target="_blank"></a>
+</div>
+
+<button onclick="playVoice()">🔊 Voice Explanation</button>
+<button onclick="stopVoice()">⏹ Stop</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= SYLLABUS ================= */
+
+const syllabus={
+
+"School":{
+"Class 6":{
+"Mathematics":["Algebra","Geometry"],
+"Science":["Photosynthesis"]
+}
+},
+
+"Intermediate":{
+"MPC":{
+"Mathematics":["Algebra","Geometry"],
+"Physics":["Motion","Waves"]
+}
+},
+
+"B.Tech":{
+"CSE":{
+"Operating Systems":["Operating Systems"],
+"Artificial Intelligence":["Machine Learning"]
+}
+},
+
+"M.Tech":{
+"AI & ML":{
+"Machine Learning":["Machine Learning"]
+}
+}
+
+};
+
+/* ================= TOPIC SUMMARIES ================= */
+
+function topicSummary(topic){
+
+const summaries={
+
+"Algebra":"Algebra is a branch of mathematics that deals with symbols and variables used to represent numbers and relationships. It helps students solve equations, analyze patterns, and understand unknown quantities logically. Algebra forms the foundation for advanced mathematics, engineering, computer science, and economics. It develops analytical thinking and problem-solving skills essential for real-life calculations and scientific reasoning.",
+
+"Geometry":"Geometry studies shapes, sizes, angles, and spatial relationships between objects. It helps learners understand structures, designs, and measurements used in architecture, construction, and engineering. Concepts such as triangles, circles, and coordinates improve visualization ability and logical reasoning. Geometry is important for real-world applications including graphics, navigation, and design.",
+
+"Photosynthesis":"Photosynthesis is the biological process through which green plants prepare food using sunlight, carbon dioxide, and water. This process produces oxygen and glucose necessary for life on Earth. Understanding photosynthesis helps students learn energy conversion and ecological balance. It explains how plants support food chains and maintain atmospheric oxygen.",
+
+"Operating Systems":"An operating system is system software that manages computer hardware and software resources. It controls memory, processes, storage devices, and user interaction with the computer. Learning operating systems helps students understand how applications run efficiently. It forms the backbone of computing systems including mobiles, servers, and embedded devices.",
+
+"Machine Learning":"Machine Learning is a field of artificial intelligence that enables computers to learn patterns from data without explicit programming. It is used in recommendation systems, speech recognition, medical diagnosis, and automation. Studying machine learning helps students understand intelligent decision-making systems and modern technological advancements.",
+
+"Motion":"Motion describes the change in position of an object over time. It includes concepts of speed, velocity, and acceleration. Students learn motion to understand fundamental laws of physics and the principles governing everyday movement in nature and technology.",
+
+"Waves":"Waves are disturbances that transfer energy through a medium without transporting matter. They explain phenomena in sound, light, and water. Understanding waves is essential for studying physics, communication systems, and engineering applications."
+
+};
+
+return summaries[topic] || "This topic explains fundamental concepts, principles, applications, and importance required for academic understanding and practical knowledge development in the subject.";
+
+}
+
+/* ================= VIDEO LINKS ================= */
+
+function getVideo(topic){
+
+const videos={
+
+"Algebra":"https://www.youtube.com/watch?v=NybHckSEQBI",
+"Geometry":"https://www.youtube.com/watch?v=302eJ3TzJQU",
+"Photosynthesis":"https://www.youtube.com/watch?v=UPBMG5EYydo",
+"Operating Systems":"https://www.youtube.com/watch?v=26QPDBe-NB8",
+"Machine Learning":"https://www.youtube.com/watch?v=GwIo3gDZCVQ",
+"Motion":"https://www.youtube.com/watch?v=ZM8ECpBuQYE",
+"Waves":"https://www.youtube.com/watch?v=DovunOxlY1k"
+
+};
+
+return videos[topic] || "https://www.youtube.com";
+
+}
+
+/* ================= NAVIGATION ================= */
+
+let L,C,S,T;
+
+const synth=window.speechSynthesis;
+
+function render(id,items,fn){
+
+const div=document.getElementById(id);
+
+div.innerHTML="";
+
+items.forEach(i=>{
+
+const c=document.createElement("div");
+
+c.className="card";
+
+c.innerText=i;
+
+c.onclick=()=>fn(i);
+
+div.appendChild(c);
+
+});
+
+}
+
+function show(showId,hideId){
+
+document.getElementById(hideId).classList.add("hidden");
+
+document.getElementById(showId).classList.remove("hidden");
+
+}
+
+function back(showId,hideId){
+
+stopVoice();
+
+document.getElementById(hideId).classList.add("hidden");
+
+document.getElementById(showId).classList.remove("hidden");
+
+}
+
+/* LOAD LEVELS */
+
+function loadLevels(){
+
+render("level",Object.keys(syllabus),openLevel);
+
+}
+
+/* OPEN LEVEL */
+
+function openLevel(v){
+
+L=v;
+
+/* show selected level heading */
+
+document.getElementById("selectedLevel").innerText=L;
+
+show("class","level");
+
+render("classGrid",Object.keys(syllabus[L]),openClass);
+
+}
+
+/* OPEN CLASS */
+
+function openClass(v){
+
+C=v;
+
+show("subject","class");
+
+render("subjectGrid",Object.keys(syllabus[L][C]),openSubject);
+
+}
+
+/* OPEN SUBJECT */
+
+function openSubject(v){
+
+S=v;
+
+show("topic","subject");
+
+render("topicGrid",syllabus[L][C][S],openTopic);
+
+}
+
+/* OPEN TOPIC */
+
+function openTopic(v){
+
+T=v;
+
+show("content","topic");
+
+document.getElementById("summary").innerText=topicSummary(T);
+
+let link=getVideo(T);
+
+document.getElementById("videoLink").href=link;
+
+document.getElementById("videoLink").innerText=link;
+
+}
+
+/* ================= VOICE ================= */
+
+function playVoice(){
+
+stopVoice();
+
+let text=topicSummary(T);
+
+let u=new SpeechSynthesisUtterance(text);
+
+u.rate=0.9;
+
+synth.speak(u);
+
+}
+
+function stopVoice(){
+
+if(synth.speaking) synth.cancel();
+
+}
+
+loadLevels();
+
+</script>
+
+</body>
+</html>
